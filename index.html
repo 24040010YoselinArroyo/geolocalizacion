@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geolocalización - Aplicación Completa</title>
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <h1><i class="fas fa-map-marker-alt"></i> Geolocalización Web</h1>
+            <p class="subtitle">Tecnología, aplicaciones y ejemplos prácticos</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sección de Información -->
+        <section class="info-section">
+            <div class="section-header">
+                <h2><i class="fas fa-info-circle"></i> ¿Qué es la Geolocalización?</h2>
+            </div>
+            <p class="info-text">
+                La geolocalización es la identificación de la ubicación geográfica real de un objeto, como un teléfono móvil, ordenador o dispositivo conectado a Internet. En el desarrollo web, permite a las aplicaciones conocer la posición del usuario para ofrecer servicios personalizados.
+            </p>
+        </section>
+
+        <!-- Tipos de Geolocalización -->
+        <section class="info-section">
+            <div class="section-header">
+                <h2><i class="fas fa-satellite"></i> Tipos de Geolocalización</h2>
+            </div>
+            <div class="grid-container">
+                <div class="info-card">
+                    <div class="card-icon">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <h3>GPS</h3>
+                    <p>Sistema de posicionamiento global que utiliza satélites para determinar coordenadas exactas.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>Wi-Fi</h3>
+                    <p>Ubicación mediante triangulación de redes WiFi disponibles en el área.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>IP</h3>
+                    <p>Determina ubicación aproximada basándose en la dirección IP del dispositivo.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-icon">
+                        <i class="fas fa-tower-cell"></i>
+                    </div>
+                    <h3>Redes Móviles</h3>
+                    <p>Triangulación mediante torres de telefonía celular para ubicar dispositivos.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-icon">
+                        <i class="fas fa-bluetooth"></i>
+                    </div>
+                    <h3>Bluetooth</h3>
+                    <p>Usado para ubicaciones de corto alcance (beacons) en interiores.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aplicaciones con Geolocalización -->
+        <section class="info-section">
+            <div class="section-header">
+                <h2><i class="fas fa-mobile-alt"></i> Aplicaciones Populares</h2>
+            </div>
+            <div class="applications-list">
+                <div class="app-item">
+                    <span class="app-icon"><i class="fas fa-map"></i></span>
+                    <span class="app-name">Google Maps</span>
+                    <span class="app-desc">Navegación y mapas interactivos</span>
+                </div>
+                <div class="app-item">
+                    <span class="app-icon"><i class="fas fa-taxi"></i></span>
+                    <span class="app-name">Uber</span>
+                    <span class="app-desc">Transporte bajo demanda</span>
+                </div>
+                <div class="app-item">
+                    <span class="app-icon"><i class="fas fa-car"></i></span>
+                    <span class="app-name">Waze</span>
+                    <span class="app-desc">Navegación colaborativa</span>
+                </div>
+                <div class="app-item">
+                    <span class="app-icon"><i class="fab fa-instagram"></i></span>
+                    <span class="app-name">Instagram</span>
+                    <span class="app-desc">Etiquetas de ubicación en publicaciones</span>
+                </div>
+                <div class="app-item">
+                    <span class="app-icon"><i class="fas fa-gamepad"></i></span>
+                    <span class="app-name">Pokémon GO</span>
+                    <span class="app-desc">Realidad aumentada basada en ubicación</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- API y Claves API -->
+        <section class="info-section">
+            <div class="section-header">
+                <h2><i class="fas fa-code"></i> APIs de Geolocalización</h2>
+            </div>
+            
+            <div class="api-info">
+                <h3><i class="fas fa-question-circle"></i> ¿Qué es una API?</h3>
+                <p>Una API (Interfaz de Programación de Aplicaciones) es un conjunto de reglas y protocolos que permite a diferentes aplicaciones comunicarse entre sí. En el contexto de geolocalización, las APIs permiten obtener coordenadas, mostrar mapas y buscar lugares.</p>
+                
+                <h3><i class="fas fa-key"></i> ¿Cómo generar una clave API?</h3>
+                <div class="steps">
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <p>Registrarse en la plataforma (Google Cloud, Mapbox, etc.)</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <p>Crear un nuevo proyecto en la consola de desarrolladores</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <p>Habilitar la API de Maps o Geolocalización</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">4</span>
+                        <p>Generar una clave de API con las restricciones necesarias</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">5</span>
+                        <p>Implementar la clave en tu código JavaScript</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demostración de diferentes tipos de ubicación -->
+        <section class="info-section">
+            <div class="section-header">
+                <h2><i class="fas fa-location-dot"></i> Tipos de Ubicación en Web</h2>
+            </div>
+            
+            <div class="location-types">
+                <div class="location-card">
+                    <h3><i class="fas fa-user"></i> Ubicación Actual</h3>
+                    <p>Obtenida mediante HTML5 Geolocation API del navegador.</p>
+                    <div class="location-data">
+                        <div class="data-item">
+                            <span class="label">Latitud:</span>
+                            <span id="current-lat" class="value">Cargando...</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="label">Longitud:</span>
+                            <span id="current-lng" class="value">Cargando...</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="label">Precisión:</span>
+                            <span id="current-accuracy" class="value">Cargando...</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="location-card">
+                    <h3><i class="fas fa-map-pin"></i> Ubicación Fija</h3>
+                    <p>Coordenadas predefinidas (ejemplo: Madrid, España).</p>
+                    <div class="location-data">
+                        <div class="data-item">
+                            <span class="label">Latitud:</span>
+                            <span class="value">40.4168</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="label">Longitud:</span>
+                            <span class="value">-3.7038</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="label">Lugar:</span>
+                            <span class="value">Puerta del Sol, Madrid</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="location-card">
+                    <h3><i class="fas fa-globe"></i> Ubicación por IP</h3>
+                    <p>Simulación de ubicación basada en dirección IP.</p>
+                    <div class="location-data">
+                        <div class="data-item">
+                            <span class="label">IP:</span>
+                            <span id="ip-address" class="value">Cargando...</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="label">Ubicación estimada:</span>
+                            <span id="ip-location" class="value">Cargando...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mapa Interactivo -->
+        <section class="info-section map-section">
+            <div class="section-header">
+                <h2><i class="fas fa-map-marked-alt"></i> Mapa Interactivo</h2>
+                <p class="section-subtitle">Visualiza tu ubicación actual y puntos de interés</p>
+            </div>
+            
+            <div class="map-controls">
+                <button id="get-location-btn" class="btn btn-primary">
+                    <i class="fas fa-location-crosshairs"></i> Obtener mi ubicación
+                </button>
+                <button id="reset-map-btn" class="btn btn-secondary">
+                    <i class="fas fa-sync-alt"></i> Reiniciar vista
+                </button>
+                <div class="map-status">
+                    <span id="map-status">Listo para obtener ubicación</span>
+                </div>
+            </div>
+            
+            <div id="map-container">
+                <div id="map"></div>
+                <div id="map-sidebar">
+                    <h3><i class="fas fa-landmark"></i> Puntos de Interés</h3>
+                    <div id="places-list">
+                        <p class="info-text">Haz clic en "Obtener mi ubicación" para ver puntos cercanos</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="location-info">
+                <!-- <h3><i class="fas fa-info-circle"></i> Información de Ubicación</h3> -->
+                <div id="location-details">
+                    <p>No se ha obtenido ubicación todavía.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>Proyecto de Geolocalización Web | Desarrollo Full-Stack con PHP, JavaScript y CSS</p>
+            <p class="footer-links">
+                <a href="#"><i class="fab fa-github"></i> Código Fuente</a> | 
+                <a href="#"><i class="fas fa-book"></i> Documentación</a> | 
+                <a href="#"><i class="fas fa-envelope"></i> Contacto</a>
+            </p>
+            <p class="copyright">
+                © 2026 - Tecnologías utilizadas: HTML5 Geolocation API, Leaflet.js, OpenStreetMap
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/mapa.js"></script>
+    <script>
+        // Simulación de IP y ubicación
+        document.addEventListener('DOMContentLoaded', function() {
+            // IP simulada (en un caso real, se obtendría de un servicio como ipapi.co)
+            document.getElementById('ip-address').textContent = '192.168.' + Math.floor(Math.random() * 255) + '.' + Math.floor(Math.random() * 255);
+            document.getElementById('ip-location').textContent = 'Ciudad de México, MX';
+            
+            // Intentar obtener ubicación actual al cargar la página
+            setTimeout(() => {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function(position) {
+                        document.getElementById('current-lat').textContent = position.coords.latitude.toFixed(6);
+                        document.getElementById('current-lng').textContent = position.coords.longitude.toFixed(6);
+                        document.getElementById('current-accuracy').textContent = Math.round(position.coords.accuracy) + ' metros';
+                    }, function(error) {
+                        document.getElementById('current-lat').textContent = 'No disponible';
+                        document.getElementById('current-lng').textContent = 'No disponible';
+                        document.getElementById('current-accuracy').textContent = 'Permiso denegado';
+                    });
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
